@@ -1,25 +1,33 @@
 import { useState } from "react";
-
+import { useNavigate } from "react-router";
+import api from "../api/axios";
 const Login = () => {
   const [userData, setUserData] = useState({
     name: "",
     password: "",
   });
 
+  const navigate = useNavigate();
+
   const handleLogin = async (e) => {
     e.preventDefault();
     try {
       console.log("chakla");
-      const res = await fetch("http://localhost:5000/api/auth/login", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(userData),
-      });
-      const result = await res.json();
-      localStorage.setItem("token", JSON.stringify(result.token));
-      console.log("res is", result);
+      // const res = await fetch("http://localhost:5000/api/auth/login", {
+      //   method: "POST",
+      //   headers: {
+      //     "Content-Type": "application/json",
+      //   },
+      //   body: JSON.stringify(userData),
+      // });
+
+      const res = await api.post("/login", userData);
+      // const result = await res.json();
+      // localStorage.setItem("token", result.token);
+      // console.log("res is", result);
+      localStorage.setItem("token", res?.data?.token);
+      console.log(res);
+      navigate("/protected");
     } catch (error) {
       console.log("error in handleLogin", error);
     }

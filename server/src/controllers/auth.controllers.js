@@ -7,7 +7,7 @@ export async function signup(req, res) {
       res.status(400).json({ message: "all fields are required!!" });
     }
     const user = await User.create({ name, email, password, role });
-    const token = await genToken(user._id);
+    const token = genToken(user._id);
     res.status(200).json({ message: "user signup success", user, token });
   } catch (error) {
     console.log("error in signup", error);
@@ -23,7 +23,7 @@ export async function login(req, res) {
     if (user.password != password) {
       return res.status(400).json({ message: "password is inCorrect" });
     }
-    const token = await genToken(user._id);
+    const token = genToken(user._id);
     res.status(200).json({ message: "user Login success", token });
   } catch (error) {
     console.log("error in Login", error);

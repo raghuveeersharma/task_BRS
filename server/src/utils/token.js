@@ -1,19 +1,14 @@
 import jwt from "jsonwebtoken";
+import dotenv from "dotenv";
 
-const genToken = async (id) => {
+dotenv.config();
+
+const genToken = (id) => {
   try {
-    const token = jwt.sign({ id }, "kuchbhiho", { expiresIn: "7d" });
-    return token;
+    return jwt.sign({ id }, process.env.JWT_SECRET, { expiresIn: "7d" });
   } catch (error) {
-    console.log("error in token generation", error);
+    throw new Error("Error generating token: " + error.message);
   }
 };
+
 export default genToken;
-
-export const verifyToken = async (token) => {
-  try {
-    return await jwt.verify(token, "kuchbhiho");
-  } catch (error) {
-    console.log("error in jwt verify", error);
-  }
-};

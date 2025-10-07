@@ -1,15 +1,26 @@
 import jwt from "jsonwebtoken";
-const verifyJwt = async (req, res, next) => {
+import dotenv from "dotenv";
+
+dotenv.config();
+
+export const authMiddleware = (req, res, next) => {
+  const authHeader = req.headers["authorization"];
+  console.log("first");
+
+  if (!authHeader || !authHeader.startsWith("Bearer ")) {
+    return res
+      .status(401)
+      .json({ message: "No token provided or invalid format" });
+  }
+
+  const token = authHeader.split(" ")[1];
+  console.log(token);
+
   try {
-    console.log(req.body);
-    const { token } = req.body;
-    if (!token) res.status(400).json({ message: "token is required" });
-    const res = jwt.verify(token, "kuchbhiho");
-    if (!res) res.status(400).json({ message: "Un authorized" });
+    const decoded = jwt.verify(token, process.env.JWT_SECRET);
+    req.user = decoded;
     next();
-  } catch (error) {
-    console.log("error in auth middleware", error);
+  } catch (err) {
+    return res.status(403).json({ message: "Invalid or expired token" });
   }
 };
-
-export default verifyJwt;
