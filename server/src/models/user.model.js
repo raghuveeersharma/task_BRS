@@ -19,7 +19,15 @@ const userSchema = new mongoose.Schema(
       enum: ["user", "admin"],
     },
   },
-  { timestamps: true }
+  {
+    timestamps: true,
+    toJSON: {
+      transform: function (_doc, ret) {
+        delete ret.password;
+        return ret;
+      },
+    },
+  }
 );
 
 const User = mongoose.model("User", userSchema);

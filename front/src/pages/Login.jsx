@@ -13,21 +13,10 @@ const Login = () => {
     e.preventDefault();
     try {
       console.log("chakla");
-      // const res = await fetch("http://localhost:5000/api/auth/login", {
-      //   method: "POST",
-      //   headers: {
-      //     "Content-Type": "application/json",
-      //   },
-      //   body: JSON.stringify(userData),
-      // });
-
       const res = await api.post("/login", userData);
-      // const result = await res.json();
-      // localStorage.setItem("token", result.token);
-      // console.log("res is", result);
       localStorage.setItem("token", res?.data?.token);
       console.log(res);
-      navigate("/protected");
+      navigate("/protector");
     } catch (error) {
       console.log("error in handleLogin", error);
     }

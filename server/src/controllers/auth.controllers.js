@@ -37,3 +37,20 @@ export const protectedRout = async (req, res) => {
     console.log("error in protected route", error);
   }
 };
+
+export const getUsers = async (req, res) => {
+  try {
+    const result = await User.find();
+    if (result) {
+      return res.status(200).json({
+        message: "user fetched successfully!!",
+        success: true,
+        result,
+      });
+    }
+    res.status(404).json({ message: "user data is not present" });
+  } catch (error) {
+    console.log("error in getUser", error);
+    res.status(500).json({ message: "error in fetching users" });
+  }
+};
